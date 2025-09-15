@@ -1,0 +1,133 @@
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+/* Background dengan overlay putih transparan */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #333;
+    min-height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+    background: url('pexels-tirachard-kumtanom-112571-733853.jpg') center center/cover no-repeat fixed;
+    position: relative;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.75);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Header dengan gradient purplepine */
+header {
+    background: linear-gradient(135deg, #6a82fb 0%, #fc5c7d 100%);
+    color: #ffffff;
+    padding: 2rem 1rem 1.5rem 1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 4px 24px rgba(100, 50, 150, 0.15);
+    position: relative;
+    z-index: 1;
+}
+header h1 {
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+header p {
+    font-size: 1.1rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(90deg, #222, #6a82fb 80%);
+    color: #fff;
+    margin-top: 2rem;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -2px 16px rgba(100, 50, 150, 0.08);
+    position: relative;
+    z-index: 1;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Galeri Grid */
+.img-gallery-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Kotak foto dengan gradient abu-abu ke ungu */
+.img-gallery-items {
+    background: linear-gradient(135deg, #ece9f7 0%, #d1d8e6 60%, #cbb4d4 100%);
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(100, 50, 150, 0.10), 0 1.5px 6px rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+.img-gallery-items:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 32px rgba(100, 50, 150, 0.18), 0 3px 12px rgba(0,0,0,0.10);
+}
+.img-gallery-items figure {
+    margin: 0;
+    text-align: center;
+    padding: 0;
+}
+.img-gallery-items img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 2px 8px rgba(100, 50, 150, 0.07);
+}
+.img-gallery-items figcaption {
+    margin: 0;
+    padding: 1rem 0.5rem 1rem 0.5rem;
+    font-size: 1.1rem;
+    color: #6a82fb;
+    font-weight: bold;
+    background: linear-gradient(90deg, #fff 60%, #ece9f7 100%);
+    border-radius: 0 0 18px 18px;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .img-gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .img-gallery-container {
+        grid-template-columns: 1fr;
+    }
+    header, footer {
+        border-radius: 0;
+    }
+}
